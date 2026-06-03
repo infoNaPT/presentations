@@ -17,9 +17,9 @@ Leveraging advanced Reveal.js features
 
 {{< slide id="hello" background-video="/teste.mp4" background-video-muted="true" background-video-loop="true" class="video-bg" >}}
 
-## Full Background Image
+## APNA
 
-With a slide shortcode
+Associação Portuguesa de Narcóticos Anónimos
 
 ---
 

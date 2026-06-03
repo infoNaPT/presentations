@@ -1,0 +1,37 @@
+<script>
+(function() {
+  function ensureVideoPlays(videoEl) {
+    if (!videoEl) return;
+    videoEl.setAttribute('playsinline', '');
+    videoEl.setAttribute('preload', 'auto');
+    videoEl.muted = true;
+    var play = function() {
+      videoEl.play().catch(function(){});
+    };
+    if (videoEl.readyState >= 2) {
+      play();
+    } else {
+      videoEl.addEventListener('canplay', play, { once: true });
+    }
+  }
+
+  function init() {
+    if (typeof Reveal === 'undefined') {
+      setTimeout(init, 200);
+      return;
+    }
+    var videos = document.querySelectorAll('.slide-background-video video');
+    videos.forEach(ensureVideoPlays);
+    Reveal.addEventListener('slidechanged', function(e) {
+      var bg = e.currentSlide.querySelector('.slide-background-video video');
+      ensureVideoPlays(bg);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
