@@ -15,7 +15,7 @@ Leveraging advanced Reveal.js features
 
 ---
 
-{{< slide background-image="https://source.unsplash.com/random/1920x1080?nature" >}}
+{{< slide id="hello" background-video-muted="teste.mp4" >}}
 
 ## Full Background Image
 
