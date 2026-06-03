@@ -1,0 +1,97 @@
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: presentations
+    label: Presentations
+    type: collection
+    path: content
+    filename: '{fields.slug}/_index.md'
+    view:
+      fields: [title, theme, weight]
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+        description: URL path segment (e.g. "my-talk" → /my-talk/)
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: weight
+        label: Order
+        type: number
+        description: Lower numbers appear first
+      - name: theme
+        label: Reveal.js Theme
+        type: select
+        options:
+          values:
+            - black
+            - white
+            - league
+            - beige
+            - sky
+            - night
+            - serif
+            - simple
+            - solarized
+            - moon
+            - dracula
+            - blood
+      - name: transition
+        label: Slide Transition
+        type: select
+        options:
+          values:
+            - none
+            - fade
+            - slide
+            - convex
+            - concave
+            - zoom
+      - name: body
+        label: Slides
+        type: markdown
+        required: true
+        description: Use --- surrounded by blank lines to separate slides.
+
+  - name: home-slides
+    label: Root Presentation Slides
+    type: collection
+    path: content/home
+    filename: '{fields.slug}.md'
+    view:
+      fields: [title, weight]
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: title
+        label: Title
+        type: string
+      - name: weight
+        label: Order
+        type: number
+      - name: body
+        label: Slides
+        type: markdown
+        required: true
+
+  - name: config
+    label: Site Config
+    type: file
+    path: hugo.toml
+    fields:
+      - name: title
+        label: Site Title
+        type: string
+      - name: baseURL
+        label: Base URL
+        type: string
