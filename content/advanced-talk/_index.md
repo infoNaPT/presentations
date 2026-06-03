@@ -15,7 +15,7 @@ Leveraging advanced Reveal.js features
 
 ---
 
-{{< slide id="hello" background-video-muted="teste.mp4" >}}
+{{< slide id="hello" background-video="/teste.mp4" background-video-muted="true" background-video-loop="true" >}}
 
 ## Full Background Image
 
